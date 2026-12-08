@@ -1,0 +1,23 @@
+BasedOnStyle: Google
+PointerAlignment: Left
+DerivePointerAlignment: false
+ColumnLimit: 100
+BinPackParameters: false
+BinPackArguments: false
+AllowShortFunctionsOnASingleLine: Empty
+SeparateDefinitionBlocks: Always
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowAllArgumentsOnNextLine: false
+PackConstructorInitializers: Never
+AlignAfterOpenBracket: true
+AllowShortLambdasOnASingleLine: All
+IndentCaseLabels: false
+IndentCaseBlocks: false
+AllowShortCaseExpressionOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+BreakBinaryOperations: RespectPrecedence
+---
+Language: Cpp
+---
+Language: ObjC
+ObjCSpaceBeforeProtocolList: false
