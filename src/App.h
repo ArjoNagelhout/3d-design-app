@@ -5,10 +5,10 @@
 #include <list>
 #include <memory>
 
-#include "document.h"
+#include "Document.h"
 
 namespace app {
-class App {
+class App final {
  public:
   explicit App() = default;
 

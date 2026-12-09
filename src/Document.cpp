@@ -1,4 +1,4 @@
-#include "document.h"
+#include "Document.h"
 
 namespace app {
 const std::optional<std::filesystem::path>& Document::FilePath() const {

@@ -2,8 +2,13 @@
 #define DOCUMENT_H
 
 #include <filesystem>
+#include <list>
 #include <string>
 #include <string_view>
+
+#include "Image.h"
+#include "PolygonMesh.h"
+#include "Scene.h"
 
 namespace app {
 class Document final {
@@ -26,6 +31,11 @@ class Document final {
  private:
   std::optional<std::filesystem::path> m_file_path;
   std::string m_name;
+
+  // data:
+  std::list<Scene> m_scenes;
+  std::list<PolygonMesh> m_polygon_meshes;
+  std::list<Image> m_images;
 };
 }  // namespace app
 

@@ -5,8 +5,11 @@ set(CMAKE_CXX_STANDARD 20)
 
 # library
 add_library(3d_design_lib
-  src/app.cpp
-  src/document.cpp
+  src/App.cpp
+  src/Document.cpp
+  src/Image.cpp
+  src/PolygonMesh.cpp
+  src/Scene.cpp
 )
 target_link_libraries(3d_design_lib PUBLIC
   "-framework Cocoa"

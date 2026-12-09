@@ -1,4 +1,4 @@
-#include "app.h"
+#include "App.h"
 
 namespace app {
 Document* App::NewDocument() {
