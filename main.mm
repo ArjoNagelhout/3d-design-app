@@ -1,11 +1,18 @@
 #import <AppKit/AppKit.h>
 #import <MetalKit/MTKView.h>
 
+#include <memory>
+
+#include "app.h"
+
+using namespace app;
+
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 @end
 
 @implementation AppDelegate {
   id<MTLDevice> device;
+  App* app;
   NSWindow* window;
   NSView* view;
 }
@@ -14,6 +21,9 @@
   auto* ns_app = (NSApplication*)notification.object;
   [ns_app setActivationPolicy:NSApplicationActivationPolicyRegular];
   [ns_app activateIgnoringOtherApps:YES];
+
+  // create app
+  app = new App();
 
   // create metal device
   device = MTLCreateSystemDefaultDevice();
@@ -39,6 +49,8 @@
 }
 
 - (void)applicationWillTerminate:(NSNotification*)notification {
+  // destroy app
+  delete app;
 }
 
 - (bool)applicationShouldTerminateAfterLastWindowClosed:(NSApplication*)sender {

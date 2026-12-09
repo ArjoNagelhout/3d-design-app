@@ -4,15 +4,19 @@ project(3d_design_app)
 set(CMAKE_CXX_STANDARD 20)
 
 # library
-add_library(3d_design_lib INTERFACE)
-target_link_libraries(3d_design_lib INTERFACE
-        "-framework Cocoa"
-        "-framework Foundation"
-        "-framework AppKit"
-        "-framework Metal"
-        "-framework MetalKit"
+add_library(3d_design_lib
+  src/app.cpp
+  src/document.cpp
 )
-target_compile_options(3d_design_lib INTERFACE "-fobjc-arc")
+target_link_libraries(3d_design_lib PUBLIC
+  "-framework Cocoa"
+  "-framework Foundation"
+  "-framework AppKit"
+  "-framework Metal"
+  "-framework MetalKit"
+)
+target_include_directories(3d_design_lib PUBLIC src)
+target_compile_options(3d_design_lib PUBLIC "-fobjc-arc")
 
 # app
 add_executable(3d_design_app main.mm)
