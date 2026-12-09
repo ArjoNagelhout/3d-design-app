@@ -12,6 +12,8 @@ class App {
  public:
   explicit App() = default;
 
+  Document* NewDocument();
+
   Document* OpenDocument(const std::filesystem::path& path);
 
   bool CloseDocument(Document* document);
