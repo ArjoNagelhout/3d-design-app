@@ -15,6 +15,14 @@ class Document final {
 
   [[nodiscard]] std::string_view Name() const;
 
+  void Save();
+
+  void SaveAs(const std::filesystem::path& path);
+
+  void Undo();
+
+  void Redo();
+
  private:
   std::optional<std::filesystem::path> m_file_path;
   std::string m_name;
