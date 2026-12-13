@@ -60,6 +60,10 @@ using namespace app;
 @end
 
 int main() {
+  PolygonMesh m;
+
+  m.Serialize(std::cout);
+
   NSApplication* ns_app = [NSApplication sharedApplication];
   AppDelegate* app_delegate = [[AppDelegate alloc] init];
   [ns_app setDelegate:app_delegate];
