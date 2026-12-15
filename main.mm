@@ -2,6 +2,7 @@
 #import <MetalKit/MTKView.h>
 
 #include <memory>
+#include <sstream>
 
 #include "App.h"
 
@@ -62,7 +63,15 @@ using namespace app;
 int main() {
   PolygonMesh m;
 
-  m.Serialize(std::cout);
+  std::stringstream ss;
+  m.Serialize(ss);
+
+  ss.seekg(0);  // move to start
+  ss.clear();   // clear error bits
+
+  std::cout << "serialized: " << ss.str() << std::endl;
+
+  std::optional<PolygonMesh> m_read = PolygonMesh::Deserialize(ss);
 
   NSApplication* ns_app = [NSApplication sharedApplication];
   AppDelegate* app_delegate = [[AppDelegate alloc] init];

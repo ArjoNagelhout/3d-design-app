@@ -12,7 +12,7 @@ class PolygonMesh final {
 
   void Serialize(std::ostream& out);
 
-  [[nodiscard]] static PolygonMesh Deserialize(std::istream& in);
+  [[nodiscard]] static std::optional<PolygonMesh> Deserialize(std::istream& in);
 
  private:
   // for each vertex attribute, we create a separate array
