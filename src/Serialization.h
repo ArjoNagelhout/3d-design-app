@@ -12,10 +12,16 @@ static void WriteAsBytes(std::ostream& out, const T& value) {
 }
 
 template <>
+void WriteAsBytes<simd::float2>(std::ostream& out, const simd::float2& value) {
+  WriteAsBytes(out, value.x);
+  WriteAsBytes(out, value.y);
+}
+
+template <>
 void WriteAsBytes<simd::float3>(std::ostream& out, const simd::float3& value) {
-  WriteAsBytes<float>(out, value.x);
-  WriteAsBytes<float>(out, value.y);
-  WriteAsBytes<float>(out, value.z);
+  WriteAsBytes(out, value.x);
+  WriteAsBytes(out, value.y);
+  WriteAsBytes(out, value.z);
 }
 
 template <typename T>
@@ -29,22 +35,17 @@ static void WriteAsBytes(std::ostream& out, const std::vector<T>& value) {
   }
 }
 
+template <typename T>
+static void WriteField(std::ostream& out, std::string_view field, const T& value) {
+  out << field << ";";
+  WriteAsBytes(out, value);
+}
+
 // returns whether success
 template <typename T>
 [[nodiscard]] static bool ReadFromBytes(std::istream& in, T& value) {
   in.read(reinterpret_cast<char*>(&value), sizeof(T));
   return static_cast<bool>(in);
-}
-
-// returns whether success
-template <>
-bool ReadFromBytes(std::istream& in, simd::float3& value) {
-  float x, y, z;
-  if (!ReadFromBytes(in, x) || !ReadFromBytes(in, y) || !ReadFromBytes(in, z)) {
-    return false;
-  }
-  value = simd::make_float3(x, y, z);
-  return true;
 }
 
 // returns whether success
@@ -55,6 +56,17 @@ bool ReadFromBytes(std::istream& in, simd::float2& value) {
     return false;
   }
   value = simd::make_float2(x, y);
+  return true;
+}
+
+// returns whether success
+template <>
+bool ReadFromBytes(std::istream& in, simd::float3& value) {
+  float x, y, z;
+  if (!ReadFromBytes(in, x) || !ReadFromBytes(in, y) || !ReadFromBytes(in, z)) {
+    return false;
+  }
+  value = simd::make_float3(x, y, z);
   return true;
 }
 
@@ -79,12 +91,6 @@ static bool ReadFromBytes(std::istream& in, std::vector<T>& value) {
   }
 
   return static_cast<bool>(in);
-}
-
-template <typename T>
-static void WriteField(std::ostream& out, std::string_view field, const T& value) {
-  out << field << ";";
-  WriteAsBytes(out, value);
 }
 
 // returns whether success
