@@ -47,6 +47,7 @@ bool ReadFromBytes(std::istream& in, simd::float3& value) {
   return true;
 }
 
+// returns whether success
 template <>
 bool ReadFromBytes(std::istream& in, simd::float2& value) {
   float x, y;
