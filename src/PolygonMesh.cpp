@@ -4,7 +4,7 @@
 
 namespace app {
 
-constexpr static std::string_view kPolygonMeshIdentifier = "3d-design-app:PolygonMesh";
+static constexpr std::string_view kPolygonMeshIdentifier = "3d-design-app:PolygonMesh";
 
 void PolygonMesh::Serialize(std::ostream& out) {
   // write identifier

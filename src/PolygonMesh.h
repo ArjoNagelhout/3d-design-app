@@ -4,6 +4,7 @@
 #include <simd/simd.h>
 
 #include <iostream>
+#include <optional>
 
 namespace app {
 class PolygonMesh final {
