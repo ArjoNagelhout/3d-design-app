@@ -86,6 +86,7 @@ static void WriteField(std::ostream& out, std::string_view field, const T& value
   WriteAsBytes(out, value);
 }
 
+// returns whether success
 template <typename T>
 static bool ReadField(std::istream& in, std::string_view field, T& value) {
   std::string actual;
